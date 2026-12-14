@@ -7,7 +7,7 @@
 <style>
 :root { color-scheme: light; font-family: system-ui, sans-serif; color: #28302d; background: #e3efea; }
 * { box-sizing: border-box; }
-body { margin: 0; }
+body { margin: 0; zoom: 1.25; }
 header { background: #f7fbf9; border-bottom: 1px solid #e0e6e2; padding: 27px 0; }
 .wrap { width: min(1200px, calc(100% - 40px)); margin-inline: auto; }
 h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); font-weight: 720; letter-spacing: -.035em; }
@@ -36,12 +36,13 @@ dd { margin: 0; font-weight: 700; white-space: nowrap; font-variant-numeric: tab
 .calendar-sidebar { min-width: 0; }
 .calendar-stats { background: #f7fbf9; border: 1px solid #dfe6e1; border-radius: 14px; padding: 17px; }
 .calendar-stats .metric { font-size: .9rem; padding-block: 9px; border-bottom: 1px solid #e0e6e2; }
-.calendar-stats .feature { background: #dcefe5; border: 0; border-radius: 7px; padding-inline: 8px; }
+.calendar-stats .feature { background: #dcefe5; border-radius: 7px; box-shadow: -6px 0 #dcefe5, 6px 0 #dcefe5; }
 .holiday-reference { margin: 12px 0 0 12px; color: #50635a; font-size: .84rem; }
 summary { cursor: pointer; }
 .holiday-reference ul { padding-inline-start: 20px; }
 .holiday-reference li + li { margin-top: 5px; }
-.absence { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; min-width: 0; background: #f7fbf9; border: 1px solid #dfe6e1; border-radius: 14px; padding: 17px; }
+.right-sidebar { min-width: 0; }
+.absence { min-width: 0; background: #f7fbf9; border: 1px solid #dfe6e1; border-radius: 14px; padding: 17px; }
 .absence label { margin: 10px 0 5px; }
 .absence-range { background: #edf6f1; border-radius: 9px; padding: 3px 11px 11px; }
 .absence-range + .absence-range { margin-top: 8px; }
@@ -61,28 +62,37 @@ summary { cursor: pointer; }
 .remove-range { margin-top: 7px; }
 .absence output { display: block; line-height: 1.4; font-size: .86rem; margin-top: 12px; }
 .absence output:empty { display: none; }
-@media (min-width: 961px) {
+@media (min-width: 1201px) {
   header .wrap { text-align: center; }
   .layout { width: min(1200px, calc(100% - 40px)); grid-template-columns: 230px minmax(0, 1fr) 280px; gap: 18px; }
   .calendar-sidebar { width: 100%; max-width: 250px; justify-self: start; }
-  .absence { width: 100%; max-width: 280px; justify-self: end; }
+  .right-sidebar { width: 100%; max-width: 280px; justify-self: end; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1200px) {
   .layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; }
   .dashboard { grid-column: 1; grid-row: 1; }
-  .absence { grid-column: 2; grid-row: 1; }
+  .right-sidebar { grid-column: 2; grid-row: 1; }
   .calendar-sidebar { grid-column: 1; grid-row: 2; }
 }
-@media (max-width: 680px) {
+@media (max-width: 850px) {
   .wrap { width: calc(100% - 24px); }
   header { padding-block: 17px; }
   .layout { grid-template-columns: minmax(0, 1fr); padding-top: 14px; }
-  .absence { position: static; max-height: none; overflow: visible; grid-column: 1; grid-row: 2; }
+  .right-sidebar { grid-column: 1; grid-row: 2; }
   .calendar-sidebar { grid-row: 3; }
   .controls, .results { padding: 14px; }
 }
-@media (max-width: 420px) { .controls { grid-template-columns: 1fr; } }
+@media (max-width: 525px) { .controls { grid-template-columns: 1fr; } }
 @media (pointer: fine) { html, button, summary { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke%3D%22%23204859%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203l7%207m10%2010%205%205m-3%203%206-6%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22m8%2012%204-4%2012%2012-4%204z%22%20fill%3D%22%23a5e8e4%22%2F%3E%3Cpath%20d%3D%22m10%2010%205%205-2%202-5-5z%22%20fill%3D%22%23f3a5b8%22%2F%3E%3Cpath%20d%3D%22m16%2014-2%202m5%201-2%202%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 3 3, auto; } select, option { cursor: default; } input[type=text] { cursor: text; } }
+.time-converter { margin-top: 12px; border: 1px solid #dfe6e1; border-radius: 14px; padding: 17px; background: #f7fbf9; }
+.time-converter h2 { display: flex; align-items: center; gap: 8px; }
+.calculator-icon { display: inline-block; flex: 0 0 15px; height: 18px; border: 1.5px solid currentColor; border-radius: 3px; position: relative; }
+.calculator-icon::before { content: ""; position: absolute; inset: 3px 2px auto; border-top: 2px solid currentColor; }
+.calculator-icon::after { content: "••"; position: absolute; inset: 3px 0 auto; text-align: center; font-size: 11px; }
+.time-converter label { align-self: stretch; grid-template-rows: 1fr auto; }
+.time-converter .converter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: end; margin-top: 12px; }
+.time-converter output { display: block; min-height: 42px; padding: 9px; font-weight: 650; background: #edf6f1; border-radius: 8px; }
+@media (max-width: 525px) { .time-converter { padding-inline: 14px; } }
 </style>
 </head>
 <body>
@@ -104,8 +114,8 @@ summary { cursor: pointer; }
     </table>
     <dl id="daily-minutes"></dl>
   </section>
-  <noscript>Для выбора периода включите JavaScript в браузере.</noscript>
 </div>
+  <aside class="right-sidebar">
   <section class="absence" aria-labelledby="absence-title">
     <h2 id="absence-title">Отсутствия</h2>
     <div id="absence-ranges"><div class="absence-range">
@@ -126,6 +136,18 @@ summary { cursor: pointer; }
     <output id="absence-status" aria-live="polite"></output>
     <button id="clear-dates" type="button" hidden>Очистить даты</button>
   </section>
+  <section class="time-converter" aria-labelledby="convert-title">
+    <h2 id="convert-title"><span class="calculator-icon" aria-hidden="true"></span>Перевод времени</h2>
+    <div class="converter-grid">
+      <label for="convert-time">Часы и минуты
+        <input id="convert-time" type="text" placeholder="7:42" autocomplete="off">
+      </label>
+      <label for="decimal-time">Десятичные часы
+        <output id="decimal-time" for="convert-time" aria-live="polite">—</output>
+      </label>
+    </div>
+  </section>
+  </aside>
 </main>
 <script id="data" type="application/json">[{"number":1,"values":{"A":"1, 2, 3, 4, 5, 6 и 8 января – Новогодние каникулы; 7 января – Рождество Христово; 23 февраля – День защитника Отечества; 8 марта – Международный женский день; 1 мая – Праздник Весны и Труда; оскресенье, 2 мая – Светлое Христово Воскресение (Пасха)9 мая – День Победы; 12 мая - День Луганской Народной Республики; 12 июня – День России; 20 июня – День Святой Троицы (Троица); 30 сентября – День воссоединения Луганской Народной Республики с Россией; 4 ноября – День народного единства."}},{"number":3,"values":{"AD":"*"}},{"number":5,"values":{"A":"Месяц","B":"Кол-во календ дней","C":"Кол-во празд дней","D":"Итого выходных дней","E":"Итого нерабочих дней   (празд+выходн)","F":"Итого рабоч.     дней","G":"Кол-во предпраз дней          (на 1 час)","H":"НОРМА РАБОЧЕГО ВРЕМЕНИ"}},{"number":6,"values":{"H":"40 часовая рабочая неделя (3-ий режим)","O":"39 часовая рабочая неделя ","V":"38,5 часовая рабочая неделя ","Z":"38 часовая рабочая неделя        (2-й режим)","AD":"36 часовая рабочая неделя  (5-й режим)","AK":"35 часовая рабочая неделя  (7-й режим)","AR":"33 часовая рабочая неделя       (6-й режим)","AY":"30 часовая рабочая неделя  (4-й режим)","BF":"25 часовая рабочая неделя  ","BJ":"24 часовая рабочая неделя  ","BN":"20 часовая рабочая неделя  ","BR":"18 часовая рабочая неделя  (8 режим)"}},{"number":8,"values":{"H":"час/мин","I":"@","J":"час/мес","K":"0,75 ставки","L":"0,5 ставки","M":"0,25 ставки","N":"мин/день","O":"час/мин","P":"@","Q":"час/мес","R":"0,75 ставки","S":"0,5 ставки","T":"0,25 ставки","U":"мин/     день","V":"час/мин","W":"@","X":"час/мес.","Y":"мин/день","Z":"час/мин","AA":"@","AB":"час/мес","AC":"мин/   день","AD":"час/мин","AE":"@","AF":"час/мес","AG":"0,75 ставки","AH":"0,5 ставки","AI":"0,25 ставки","AJ":"мин/день","AK":"час/мин","AL":"@","AM":"час/мес","AN":"0,75 ставки","AO":"0,5 ставки","AP":"0,25 ставки","AQ":"мин/день","AR":"час/мин","AS":"@","AT":"час/мес","AU":"0,75 ставки","AV":"0,5 ставки","AW":"0,25 ставки","AX":"мин/день","AY":"час/мин","AZ":"@","BA":"час/мес","BB":"0,75 ставки","BC":"0,5 ставки","BD":"0,25 ставки","BE":"мин/день","BF":"час/мин","BG":"@","BH":"час/мес","BI":"мин/день","BJ":"час/мин","BK":"@","BL":"час/мес","BM":"мин/день","BN":"час/мин","BO":"@","BP":"час/мес","BQ":"мин/день","BR":"час/мин","BS":"@","BT":"час/мес","BU":"мин/день"}},{"number":9,"values":{"A":"январь","B":"31","C":"8","D":"8","E":"16","F":"15","G":"0","H":"8","I":"8 00","J":"120","K":"90","L":"60","M":"30","N":"480","O":"7.8","P":"7 48","Q":"117","R":"87.75","S":"58.5","T":"29.25","U":"468","V":"7.7","W":"7 42","X":"115.5","Y":"462","Z":"7.6","AA":"7 36","AB":"114","AC":"456","AD":"7.2","AE":"7 12","AF":"108","AG":"81","AH":"54","AI":"27","AJ":"432","AK":"7","AL":"7 00","AM":"105","AN":"78.75","AO":"52.5","AP":"26.25","AQ":"420","AR":"6.6","AS":"6 36","AT":"99","AU":"74.25","AV":"49.5","AW":"24.75","AX":"396","AY":"6","AZ":"6 00","BA":"90","BB":"67.5","BC":"45","BD":"22.5","BE":"360","BF":"5","BG":"5 00","BH":"75","BI":"300","BJ":"4.8","BK":"4 48","BL":"72","BM":"288","BN":"4","BO":"4 00","BP":"60","BQ":"240","BR":"3.6","BS":"3 36","BT":"54","BU":"216"}},{"number":10,"values":{"A":"февраль","B":"28","C":"1","D":"8","E":"9","F":"19","G":"1","H":"8","I":"8 00","J":"151","K":"113","L":"75","M":"37","N":"480","O":"7.8","P":"7 48","Q":"147.19999999999999","R":"110.14999999999999","S":"73.099999999999994","T":"36.049999999999997","U":"468","V":"7.7","W":"7 42","X":"145.30000000000001","Y":"462","Z":"7.6","AA":"7 36","AB":"143.4","AC":"456","AD":"7.2","AE":"7 12","AF":"135.80000000000001","AG":"101.60000000000001","AH":"67.400000000000006","AI":"33.200000000000003","AJ":"432","AK":"7","AL":"7 00","AM":"132","AN":"98.75","AO":"65.5","AP":"32.25","AQ":"420","AR":"6.6","AS":"6 36","AT":"124.39999999999999","AU":"93.05","AV":"61.699999999999996","AW":"30.349999999999998","AX":"396","AY":"6","AZ":"6 00","BA":"113","BB":"84.5","BC":"56","BD":"27.5","BE":"360","BF":"5","BG":"5 00","BH":"94","BI":"300","BJ":"4.8","BK":"4 48","BL":"90.2","BM":"288","BN":"4","BO":"4 00","BP":"75","BQ":"240","BR":"3.6","BS":"3 36","BT":"67.400000000000006","BU":"216"}},{"number":11,"values":{"A":"март","B":"31","C":"1","D":"8","E":"9","F":"22","G":"0","H":"8","I":"8 00","J":"176","K":"132","L":"88","M":"44","N":"480","O":"7.8","P":"7 48","Q":"171.6","R":"128.69999999999999","S":"85.8","T":"42.9","U":"468","V":"7.7","W":"7 42","X":"169.4","Y":"462","Z":"7.6","AA":"7 36","AB":"167.2","AC":"456","AD":"7.2","AE":"7 12","AF":"158.4","AG":"118.80000000000001","AH":"79.2","AI":"39.6","AJ":"432","AK":"7","AL":"7 00","AM":"154","AN":"115.5","AO":"77","AP":"38.5","AQ":"420","AR":"6.6","AS":"6 36","AT":"145.19999999999999","AU":"108.89999999999999","AV":"72.599999999999994","AW":"36.299999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"132","BB":"99","BC":"66","BD":"33","BE":"360","BF":"5","BG":"5 00","BH":"110","BI":"300","BJ":"4.8","BK":"4 48","BL":"105.6","BM":"288","BN":"4","BO":"4 00","BP":"88","BQ":"240","BR":"3.6","BS":"3 36","BT":"79.2","BU":"216"}},{"number":12,"values":{"A":"апрель","B":"30","C":"0","D":"8","E":"8","F":"22","G":"1","H":"8","I":"8 00","J":"175","K":"131","L":"87","M":"43","N":"480","O":"7.8","P":"7 48","Q":"170.6","R":"127.69999999999999","S":"84.8","T":"41.9","U":"468","V":"7.7","W":"7 42","X":"168.4","Y":"462","Z":"7.6","AA":"7 36","AB":"166.2","AC":"456","AD":"7.2","AE":"7 12","AF":"157.4","AG":"117.80000000000001","AH":"78.2","AI":"38.6","AJ":"432","AK":"7","AL":"7 00","AM":"153","AN":"114.5","AO":"76","AP":"37.5","AQ":"420","AR":"6.6","AS":"6 36","AT":"144.19999999999999","AU":"107.89999999999999","AV":"71.599999999999994","AW":"35.299999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"131","BB":"98","BC":"65","BD":"32","BE":"360","BF":"5","BG":"5 00","BH":"109","BI":"300","BJ":"4.8","BK":"4 48","BL":"104.6","BM":"288","BN":"4","BO":"4 00","BP":"87","BQ":"240","BR":"3.6","BS":"3 36","BT":"78.2","BU":"216"}},{"number":13,"values":{"A":"май","B":"31","C":"4","D":"10","E":"14","F":"17","G":"1","H":"8","I":"8 00","J":"135","K":"101","L":"67","M":"33","N":"480","O":"7.8","P":"7 48","Q":"131.6","R":"98.449999999999989","S":"65.3","T":"32.15","U":"468","V":"7.7","W":"7 42","X":"129.9","Y":"462","Z":"7.6","AA":"7 36","AB":"128.19999999999999","AC":"456","AD":"7.2","AE":"7 12","AF":"121.4","AG":"90.800000000000011","AH":"60.2","AI":"29.6","AJ":"432","AK":"7","AL":"7 00","AM":"118","AN":"88.25","AO":"58.5","AP":"28.75","AQ":"420","AR":"6.6","AS":"6 36","AT":"111.19999999999999","AU":"83.149999999999991","AV":"55.099999999999994","AW":"27.049999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"101","BB":"75.5","BC":"50","BD":"24.5","BE":"360","BF":"5","BG":"5 00","BH":"84","BI":"300","BJ":"4.8","BK":"4 48","BL":"80.599999999999994","BM":"288","BN":"4","BO":"4 00","BP":"67","BQ":"240","BR":"3.6","BS":"3 36","BT":"60.2","BU":"216"}},{"number":14,"values":{"A":"июнь","B":"30","C":"2","D":"8","E":"10","F":"20","G":"1","H":"8","I":"8 00","J":"159","K":"119","L":"79","M":"39","N":"480","O":"7.8","P":"7 48","Q":"155","R":"116","S":"77","T":"38","U":"468","V":"7.7","W":"7 42","X":"153","Y":"462","Z":"7.6","AA":"7 36","AB":"151","AC":"456","AD":"7.2","AE":"7 12","AF":"143","AG":"107","AH":"71","AI":"35","AJ":"432","AK":"7","AL":"7 00","AM":"139","AN":"104","AO":"69","AP":"34","AQ":"420","AR":"6.6","AS":"6 36","AT":"131","AU":"98","AV":"65","AW":"32","AX":"396","AY":"6","AZ":"6 00","BA":"119","BB":"89","BC":"59","BD":"29","BE":"360","BF":"5","BG":"5 00","BH":"99","BI":"300","BJ":"4.8","BK":"4 48","BL":"95","BM":"288","BN":"4","BO":"4 00","BP":"79","BQ":"240","BR":"3.6","BS":"3 36","BT":"71","BU":"216"}},{"number":15,"values":{"A":"июль","B":"31","C":"0","D":"9","E":"9","F":"22","G":"0","H":"8","I":"8 00","J":"176","K":"132","L":"88","M":"44","N":"480","O":"7.8","P":"7 48","Q":"171.6","R":"128.69999999999999","S":"85.8","T":"42.9","U":"468","V":"7.7","W":"7 42","X":"169.4","Y":"462","Z":"7.6","AA":"7 36","AB":"167.2","AC":"456","AD":"7.2","AE":"7 12","AF":"158.4","AG":"118.80000000000001","AH":"79.2","AI":"39.6","AJ":"432","AK":"7","AL":"7 00","AM":"154","AN":"115.5","AO":"77","AP":"38.5","AQ":"420","AR":"6.6","AS":"6 36","AT":"145.19999999999999","AU":"108.89999999999999","AV":"72.599999999999994","AW":"36.299999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"132","BB":"99","BC":"66","BD":"33","BE":"360","BF":"5","BG":"5 00","BH":"110","BI":"300","BJ":"4.8","BK":"4 48","BL":"105.6","BM":"288","BN":"4","BO":"4 00","BP":"88","BQ":"240","BR":"3.6","BS":"3 36","BT":"79.2","BU":"216"}},{"number":16,"values":{"A":"август","B":"31","C":"0","D":"9","E":"9","F":"22","G":"0","H":"8","I":"8 00","J":"176","K":"132","L":"88","M":"44","N":"480","O":"7.8","P":"7 48","Q":"171.6","R":"128.69999999999999","S":"85.8","T":"42.9","U":"468","V":"7.7","W":"7 42","X":"169.4","Y":"462","Z":"7.6","AA":"7 36","AB":"167.2","AC":"456","AD":"7.2","AE":"7 12","AF":"158.4","AG":"118.80000000000001","AH":"79.2","AI":"39.6","AJ":"432","AK":"7","AL":"7 00","AM":"154","AN":"115.5","AO":"77","AP":"38.5","AQ":"420","AR":"6.6","AS":"6 36","AT":"145.19999999999999","AU":"108.89999999999999","AV":"72.599999999999994","AW":"36.299999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"132","BB":"99","BC":"66","BD":"33","BE":"360","BF":"5","BG":"5 00","BH":"110","BI":"300","BJ":"4.8","BK":"4 48","BL":"105.6","BM":"288","BN":"4","BO":"4 00","BP":"88","BQ":"240","BR":"3.6","BS":"3 36","BT":"79.2","BU":"216"}},{"number":17,"values":{"A":"сентябрь","B":"30","C":"1","D":"8","E":"9","F":"21","G":"1","H":"8","I":"8 00","J":"167","K":"125","L":"83","M":"41","N":"480","O":"7.8","P":"7 48","Q":"162.79999999999998","R":"121.85","S":"80.899999999999991","T":"39.949999999999996","U":"468","V":"7.7","W":"7 42","X":"160.70000000000002","Y":"462","Z":"7.6","AA":"7 36","AB":"158.6","AC":"456","AD":"7.2","AE":"7 12","AF":"150.20000000000002","AG":"112.4","AH":"74.600000000000009","AI":"36.800000000000004","AJ":"432","AK":"7","AL":"7 00","AM":"146","AN":"109.25","AO":"72.5","AP":"35.75","AQ":"420","AR":"6.6","AS":"6 36","AT":"137.6","AU":"102.94999999999999","AV":"68.3","AW":"33.65","AX":"396","AY":"6","AZ":"6 00","BA":"125","BB":"93.5","BC":"62","BD":"30.5","BE":"360","BF":"5","BG":"5 00","BH":"104","BI":"300","BJ":"4.8","BK":"4 48","BL":"99.8","BM":"288","BN":"4","BO":"4 00","BP":"83","BQ":"240","BR":"3.6","BS":"3 36","BT":"74.600000000000009","BU":"216"}},{"number":18,"values":{"A":"октябрь","B":"31","C":"0","D":"10","E":"10","F":"21","G":"0","H":"8","I":"8 00","J":"168","K":"126","L":"84","M":"42","N":"480","O":"7.8","P":"7 48","Q":"163.79999999999998","R":"122.85","S":"81.899999999999991","T":"40.949999999999996","U":"468","V":"7.7","W":"7 42","X":"161.70000000000002","Y":"462","Z":"7.6","AA":"7 36","AB":"159.6","AC":"456","AD":"7.2","AE":"7 12","AF":"151.20000000000002","AG":"113.4","AH":"75.600000000000009","AI":"37.800000000000004","AJ":"432","AK":"7","AL":"7 00","AM":"147","AN":"110.25","AO":"73.5","AP":"36.75","AQ":"420","AR":"6.6","AS":"6 36","AT":"138.6","AU":"103.94999999999999","AV":"69.3","AW":"34.65","AX":"396","AY":"6","AZ":"6 00","BA":"126","BB":"94.5","BC":"63","BD":"31.5","BE":"360","BF":"5","BG":"5 00","BH":"105","BI":"300","BJ":"4.8","BK":"4 48","BL":"100.8","BM":"288","BN":"4","BO":"4 00","BP":"84","BQ":"240","BR":"3.6","BS":"3 36","BT":"75.600000000000009","BU":"216"}},{"number":19,"values":{"A":"ноябрь","B":"30","C":"1","D":"9","E":"10","F":"20","G":"1","H":"8","I":"8 00","J":"159","K":"119","L":"79","M":"39","N":"480","O":"7.8","P":"7 48","Q":"155","R":"116","S":"77","T":"38","U":"468","V":"7.7","W":"7 42","X":"153","Y":"462","Z":"7.6","AA":"7 36","AB":"151","AC":"456","AD":"7.2","AE":"7 12","AF":"143","AG":"107","AH":"71","AI":"35","AJ":"432","AK":"7","AL":"7 00","AM":"139","AN":"104","AO":"69","AP":"34","AQ":"420","AR":"6.6","AS":"6 36","AT":"131","AU":"98","AV":"65","AW":"32","AX":"396","AY":"6","AZ":"6 00","BA":"119","BB":"89","BC":"59","BD":"29","BE":"360","BF":"5","BG":"5 00","BH":"99","BI":"300","BJ":"4.8","BK":"4 48","BL":"95","BM":"288","BN":"4","BO":"4 00","BP":"79","BQ":"240","BR":"3.6","BS":"3 36","BT":"71","BU":"216"}},{"number":20,"values":{"A":"декабрь","B":"31","C":"0","D":"9","E":"9","F":"22","G":"0","H":"8","I":"8 00","J":"176","K":"132","L":"88","M":"44","N":"480","O":"7.8","P":"7 48","Q":"171.6","R":"128.69999999999999","S":"85.8","T":"42.9","U":"468","V":"7.7","W":"7 42","X":"169.4","Y":"462","Z":"7.6","AA":"7 36","AB":"167.2","AC":"456","AD":"7.2","AE":"7 12","AF":"158.4","AG":"118.80000000000001","AH":"79.2","AI":"39.6","AJ":"432","AK":"7","AL":"7 00","AM":"154","AN":"115.5","AO":"77","AP":"38.5","AQ":"420","AR":"6.6","AS":"6 36","AT":"145.19999999999999","AU":"108.89999999999999","AV":"72.599999999999994","AW":"36.299999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"132","BB":"99","BC":"66","BD":"33","BE":"360","BF":"5","BG":"5 00","BH":"110","BI":"300","BJ":"4.8","BK":"4 48","BL":"105.6","BM":"288","BN":"4","BO":"4 00","BP":"88","BQ":"240","BR":"3.6","BS":"3 36","BT":"79.2","BU":"216"}},{"number":21,"values":{"A":"Итого за 2027","B":"365","C":"18","D":"104","E":"122","F":"243","G":"6","J":"1938","Q":"1889.3999999999996","X":"1865.1000000000004","AB":"1840.8","AF":"1743.6000000000001","AM":"1695","AT":"1597.8","BA":"1452","BH":"1209","BL":"1160.3999999999999","BP":"966","BT":"868.80000000000007"}}]</script>
 <script>
@@ -383,6 +405,14 @@ clearDates.addEventListener('click', () => {
   endInput.value = '';
   render();
   startInput.focus();
+});
+const convertTime = document.getElementById('convert-time');
+const decimalTime = document.getElementById('decimal-time');
+convertTime.addEventListener('input', () => {
+  const value = convertTime.value.trim();
+  const match = /^(\d+)\s*:\s*([0-5]?\d)(?:\s*:\s*([0-5]?\d))?$/.exec(value);
+  const decimal = match ? Number(match[1]) + Number(match[2]) / 60 + Number(match[3] || 0) / 3600 : NaN;
+  decimalTime.textContent = !value ? '—' : Number.isFinite(decimal) ? display(decimal) : 'Формат ЧЧ:ММ';
 });
 period.addEventListener('change', render);
 week.addEventListener('change', render);
