@@ -5,81 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Рабочий календарь 2027</title>
 <style>
-:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172f30; background: #edf2ef; }
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #28302d; background: #e3efea; }
 * { box-sizing: border-box; }
 body { margin: 0; }
-header { background: #103a38; color: #fff; padding: 48px 20px 82px; }
-.wrap { max-width: 1000px; margin-inline: auto; }
-h1 { margin: 0; font-size: clamp(32px, 6vw, 58px); letter-spacing: -.05em; line-height: 1.1; }
-header p { margin: 12px 0 0; color: #c4e0d9; }
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 16px; align-items: start; }
-.dashboard { min-width: 0; }
-main { width: calc(100% - 32px); margin: -44px auto 40px; }
-.controls, section, details { background: #fff; border: 1px solid #d5e0dc; border-radius: 18px; padding: 22px; }
-.controls, .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-label { display: grid; gap: 8px; align-content: start; font-weight: 650; }
-select { min-width: 0; width: 100%; padding: 12px; font: inherit; color: inherit; background: #f5f8f6; border: 1px solid #aebfb9; border-radius: 9px; }
-select:focus-visible, summary:focus-visible { outline: 3px solid #208470; outline-offset: 3px; }
-.results, details { margin-top: 16px; }
-h2 { font-size: 19px; margin: 0 0 14px; }
+header { background: #f7fbf9; border-bottom: 1px solid #e0e6e2; padding: 27px 0; }
+.wrap { width: min(1200px, calc(100% - 40px)); margin-inline: auto; }
+h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); font-weight: 720; letter-spacing: -.035em; }
+h2 { margin: 0 0 14px; font-size: 17px; line-height: 1.3; }
+.layout { display: grid; grid-template-columns: minmax(175px, 210px) minmax(0, 1fr) 290px; gap: 20px; align-items: start; padding-block: 24px 44px; }
+.dashboard { min-width: 0; background: #f7fbf9; border: 1px solid #dfe6e1; border-radius: 14px; }
+.controls, .results { padding: 20px; }
+.controls { display: grid; grid-template-columns: 1fr 1.4fr; gap: 14px; border-bottom: 1px solid #e7ece9; }
+label { display: grid; gap: 6px; font-size: .86rem; font-weight: 650; }
+select, input[type=text] { min-width: 0; width: 100%; min-height: 42px; border: 1px solid #bcc9c2; border-radius: 8px; padding: 8px 10px; font: inherit; color: inherit; background: #f7fbf9; }
+:focus-visible { outline: 2px solid #506e60; outline-offset: 2px; }
+input[aria-invalid=true] { border-color: #9e3327; }
 dl { margin: 0; }
-.metric { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #e6eeea; }
-.metric:last-child { border-bottom: 0; }
+.metric { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding-block: 8px; }
 dd { margin: 0; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.feature { border: 0; border-radius: 12px; background: #e0f1e9; padding: 15px; margin-bottom: 3px; }
-.feature dd { font-size: 1.4rem; }
-summary { cursor: pointer; font-weight: 650; }
-li { margin-block: 6px; }
-
-.absence { min-width: 0; position: sticky; top: 16px; }
-.absence label { margin: 14px 0 7px; font-size: .9rem; line-height: 1.35; }
-.absence input { width: 100%; min-width: 0; padding: 10px; font: inherit; color: inherit; background: #f5f8f6; border: 1px solid #aebfb9; border-radius: 9px; }
-.picker-row { display: grid; grid-template-columns: minmax(0, 1fr) 42px; gap: 8px; position: relative; }
-.picker-row input[type=date] { position: absolute; right: 0; bottom: 0; width: 1px; min-width: 0; max-width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
-.absence button { border: 1px solid #aebfb9; background: #fff; color: inherit; border-radius: 9px; padding: 8px 11px; font: inherit; cursor: pointer; }
-.absence button:hover { background: #e0f1e9; }
-.absence :focus-visible { outline: 2px solid #208470; outline-offset: -2px; }
-.picker-row input[type=text], .absence .picker-row button { min-height: 42px; }
-.absence .picker-row button { display: grid; place-items: center; padding: 0; color: #245c53; }
+.results .feature { margin-bottom: 7px; padding: 13px 15px; background: #dcefe5; border-radius: 9px; color: #30453c; }
+.results .feature dd { font-size: clamp(1.25rem, 3vw, 1.75rem); }
+.results .metric:not(.feature) { font-size: .9rem; }
+.time-table { width: 100%; border-collapse: collapse; margin-block: 12px 4px; font-size: .88rem; }
+.time-table th, .time-table td { padding: 9px 5px; border-bottom: 1px solid #e7ece9; }
+.time-table th { text-align: left; }
+.time-table tbody th { font-weight: 500; }
+.time-table thead th { color: #495c53; }
+.time-table td, .time-table thead th:not(:first-child) { text-align: right; }
+.time-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.calendar-sidebar { min-width: 0; }
+.calendar-stats { background: #f7fbf9; border: 1px solid #dfe6e1; border-radius: 14px; padding: 17px; }
+.calendar-stats .metric { font-size: .9rem; padding-block: 9px; border-bottom: 1px solid #e0e6e2; }
+.calendar-stats .feature { background: #dcefe5; border: 0; border-radius: 7px; padding-inline: 8px; }
+.holiday-reference { margin: 12px 0 0 12px; color: #50635a; font-size: .84rem; }
+summary { cursor: pointer; }
+.holiday-reference ul { padding-inline-start: 20px; }
+.holiday-reference li + li { margin-top: 5px; }
+.absence { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; min-width: 0; background: #f7fbf9; border: 1px solid #dfe6e1; border-radius: 14px; padding: 17px; }
+.absence label { margin: 10px 0 5px; }
+.absence-range { background: #edf6f1; border-radius: 9px; padding: 3px 11px 11px; }
+.absence-range + .absence-range { margin-top: 8px; }
+.picker-row { display: grid; grid-template-columns: minmax(0, 1fr) 42px; gap: 6px; position: relative; }
+.picker-row input[type=date] { position: absolute; right: 0; bottom: 0; width: 1px; min-width: 0; height: 1px; border: 0; padding: 0; opacity: 0; pointer-events: none; }
+.absence button { border: 0; border-radius: 8px; font: inherit; cursor: pointer; }
+.absence .picker-row button { display: grid; place-items: center; padding: 0; color: #1d5e49; background: #e8ece8; }
 .absence .picker-row button[hidden] { display: none; }
+.absence .picker-row button:hover { background: #dce4df; }
 .calendar-icon { position: relative; display: block; width: 16px; height: 15px; border: 1.5px solid currentColor; border-radius: 3px; }
 .calendar-icon::before { content: ""; position: absolute; inset: 3px 0 auto; border-top: 1.5px solid currentColor; }
 .calendar-icon::after { content: ""; position: absolute; top: -3px; left: 3px; right: 3px; height: 4px; border-inline: 1.5px solid currentColor; }
-.absence p { font-size: .9rem; color: #475f58; line-height: 1.45; }
-.absence output { display: block; line-height: 1.45; font-size: .95rem; margin-block: 14px; }
+#add-range { margin-top: 12px; padding: 8px 11px; background: #346d5b; color: #fff; font-size: .85rem; font-weight: 650; }
+#add-range:hover { background: #295747; }
+#clear-dates, .absence .remove-range { padding: 5px 0; color: #425b50; font-size: .83rem; background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+#clear-dates { margin-top: 9px; }
+.remove-range { margin-top: 7px; }
+.absence output { display: block; line-height: 1.4; font-size: .86rem; margin-top: 12px; }
 .absence output:empty { display: none; }
-.absence input[aria-invalid=true] { border-color: #9e3327; }
-#add-range { margin-top: 16px; border: 0; background: #18564a; color: #fff; padding: 9px 12px; font-size: .85rem; font-weight: 650; }
-#add-range:hover { background: #104238; }
-#add-range span { margin-right: 3px; }
-#clear-dates, .absence .remove-range { border: 0; background: transparent; padding: 6px 0; color: #475f58; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
-#clear-dates { margin: 12px 0 0 8px; }
-#clear-dates:hover, .absence .remove-range:hover { color: #172f30; }
-.absence .picker-row button { background: #e0f1e9; border-color: transparent; }
-.absence .picker-row button:hover { background: #cbe8db; }
-.absence-range + .absence-range { margin-top: 16px; padding-top: 12px; border-top: 1px solid #d5e0dc; }
-.remove-range { margin-top: 10px; }
-@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .dashboard { display: contents; } .controls { grid-row: 1; } .absence { position: static; grid-row: 2; } .results { grid-row: 3; margin-top: 0; } details { margin-top: 0; } }
-@media (max-width: 660px) { .controls, .results { grid-template-columns: 1fr; } header { padding-top: 34px; } }
+@media (min-width: 961px) {
+  header .wrap { text-align: center; }
+  .layout { width: min(1200px, calc(100% - 40px)); grid-template-columns: 230px minmax(0, 1fr) 280px; gap: 18px; }
+  .calendar-sidebar { width: 100%; max-width: 250px; justify-self: start; }
+  .absence { width: 100%; max-width: 280px; justify-self: end; }
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; }
+  .dashboard { grid-column: 1; grid-row: 1; }
+  .absence { grid-column: 2; grid-row: 1; }
+  .calendar-sidebar { grid-column: 1; grid-row: 2; }
+}
+@media (max-width: 680px) {
+  .wrap { width: calc(100% - 24px); }
+  header { padding-block: 17px; }
+  .layout { grid-template-columns: minmax(0, 1fr); padding-top: 14px; }
+  .absence { position: static; max-height: none; overflow: visible; grid-column: 1; grid-row: 2; }
+  .calendar-sidebar { grid-row: 3; }
+  .controls, .results { padding: 14px; }
+}
+@media (max-width: 420px) { .controls { grid-template-columns: 1fr; } }
+@media (pointer: fine) { html, button, summary { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke%3D%22%23204859%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203l7%207m10%2010%205%205m-3%203%206-6%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22m8%2012%204-4%2012%2012-4%204z%22%20fill%3D%22%23a5e8e4%22%2F%3E%3Cpath%20d%3D%22m10%2010%205%205-2%202-5-5z%22%20fill%3D%22%23f3a5b8%22%2F%3E%3Cpath%20d%3D%22m16%2014-2%202m5%201-2%202%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 3 3, auto; } select, option { cursor: default; } input[type=text] { cursor: text; } }
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Рабочий календарь 2027</h1><p>Выберите период и продолжительность рабочей недели.</p></div></header>
+<header><div class="wrap"><h1>Рабочий календарь 2027</h1></div></header>
 <main class="wrap layout">
+<aside class="calendar-sidebar"><section class="calendar-stats"><h2>Календарные показатели</h2><dl id="days"></dl></section>
+<details class="holiday-reference"><summary>Праздники</summary><ul id="holidays"></ul></details></aside>
 <div class="dashboard">
   <div class="controls">
     <label>Период<select id="period"></select></label>
     <label>Рабочая неделя<select id="week"></select></label>
   </div>
-  <div class="results" aria-live="polite">
-    <section><h2>Норма рабочего времени</h2><dl id="hours"></dl></section>
-    <section><h2>Календарные показатели</h2><dl id="days"></dl></section>
-  </div>
-  <details><summary>Праздники по исходной таблице</summary><ul id="holidays"></ul></details>
+  <section class="results" aria-live="polite">
+    <h2>Норма рабочего времени</h2>
+    <dl id="hours"></dl>
+    <table class="time-table" id="time-table" hidden>
+      <thead><tr><th scope="col">Показатель</th><th scope="col">Часы и минуты</th><th scope="col">В десятичных часах</th></tr></thead>
+      <tbody id="time-details"></tbody>
+    </table>
+    <dl id="daily-minutes"></dl>
+  </section>
   <noscript>Для выбора периода включите JavaScript в браузере.</noscript>
 </div>
   <section class="absence" aria-labelledby="absence-title">
-    <h2 id="absence-title">Калькулятор отсутствия</h2>
+    <h2 id="absence-title">Отсутствия</h2>
     <div id="absence-ranges"><div class="absence-range">
     <label for="absence-start">Отсутствовал с</label>
     <div class="picker-row">
@@ -117,6 +145,25 @@ const period = document.getElementById('period');
 const week = document.getElementById('week');
 const hours = document.getElementById('hours');
 const days = document.getElementById('days');
+const timeTable = document.getElementById('time-table');
+const timeDetails = document.getElementById('time-details');
+const dailyMinutes = document.getElementById('daily-minutes');
+
+function timeRow(label, hours) {
+  const totalMinutes = Math.round(hours * 60);
+  const duration = Math.floor(totalMinutes / 60) + ' ч ' + totalMinutes % 60 + ' мин';
+  const row = document.createElement('tr');
+  const heading = document.createElement('th');
+  heading.scope = 'row';
+  heading.textContent = label;
+  row.append(heading);
+  for (const value of [duration, display(hours)]) {
+    const cell = document.createElement('td');
+    cell.textContent = value;
+    row.append(cell);
+  }
+  timeDetails.append(row);
+}
 const startInput = document.getElementById('absence-start');
 const endInput = document.getElementById('absence-end');
 const absenceStatus = document.getElementById('absence-status');
@@ -243,16 +290,29 @@ function render() {
     metric(hours, totalLabel, display(normal, ' ч'), true);
   } else {
     metric(hours, 'Норма с учётом отсутствия', display(Math.max(0, normal - absence.deduction), ' ч'), true);
-    metric(hours, totalLabel + ' по таблице', display(normal, ' ч'));
+    metric(hours, totalLabel, display(normal, ' ч'));
     metric(hours, 'Часы отсутствия', display(absence.deduction, ' ч'));
   }
-  const duration = row[selected.time]?.trim().match(/^(\d+)\s+(\d+)$/);
-  if (duration) metric(hours, 'Продолжительность рабочего дня', duration[1] + ' ч ' + duration[2] + ' мин');
-  if (duration) metric(hours, 'Норма рабочего дня в десятичных часах', display(selected.dailyHours, ' ч'));
-  metric(hours, 'Минут в рабочем дне', display(row[selected.minutes]));
-  selected.rates.forEach((column, index) => {
-    metric(hours, ['0,75 ставки', '0,5 ставки', '0,25 ставки'][index] + ' по таблице', display(row[column], ' ч'));
-  });
+  dailyMinutes.replaceChildren();
+  metric(dailyMinutes, 'Минут в рабочем дне', display(row[selected.minutes]));
+  timeDetails.replaceChildren();
+  timeTable.hidden = !row[selected.time];
+  if (!timeTable.hidden) {
+    timeRow('Рабочий день', selected.dailyHours);
+    const rateLabels = ['0,75 ставки за месяц', '0,5 ставки за месяц', '0,25 ставки за месяц'];
+    if (selected.dailyHours === 7.7 || selected.dailyHours === 7.6) {
+      [0.75, 0.5, 0.25].forEach((rate, index) => {
+        const monthlyHours = (Number(row.F) * selected.dailyHours * rate) - Number(row.G);
+        timeRow(rateLabels[index], monthlyHours);
+      });
+    } else {
+      selected.rates.forEach((column, index) => {
+        if (row[column] != null && row[column] !== '') {
+          timeRow(rateLabels[index], Number(row[column]));
+        }
+      });
+    }
+  }
   dayLabels.forEach(([column, label], index) => metric(days, label, display(row[column]), index === 0));
 }
 
