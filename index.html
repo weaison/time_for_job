@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рабочий календарь 2027</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #172f30; background: #edf2ef; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #103a38; color: #fff; padding: 48px 20px 82px; }
+.wrap { max-width: 1000px; margin-inline: auto; }
+h1 { margin: 0; font-size: clamp(32px, 6vw, 58px); letter-spacing: -.05em; line-height: 1.1; }
+header p { margin: 12px 0 0; color: #c4e0d9; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 16px; align-items: start; }
+.dashboard { min-width: 0; }
+main { width: calc(100% - 32px); margin: -44px auto 40px; }
+.controls, section, details { background: #fff; border: 1px solid #d5e0dc; border-radius: 18px; padding: 22px; }
+.controls, .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+label { display: grid; gap: 8px; align-content: start; font-weight: 650; }
+select { min-width: 0; width: 100%; padding: 12px; font: inherit; color: inherit; background: #f5f8f6; border: 1px solid #aebfb9; border-radius: 9px; }
+select:focus-visible, summary:focus-visible { outline: 3px solid #208470; outline-offset: 3px; }
+.results, details { margin-top: 16px; }
+h2 { font-size: 19px; margin: 0 0 14px; }
+dl { margin: 0; }
+.metric { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #e6eeea; }
+.metric:last-child { border-bottom: 0; }
+dd { margin: 0; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.feature { border: 0; border-radius: 12px; background: #e0f1e9; padding: 15px; margin-bottom: 3px; }
+.feature dd { font-size: 1.4rem; }
+summary { cursor: pointer; font-weight: 650; }
+li { margin-block: 6px; }
+
+.absence { min-width: 0; position: sticky; top: 16px; }
+.absence label { margin: 14px 0 7px; font-size: .9rem; line-height: 1.35; }
+.absence input { width: 100%; min-width: 0; padding: 10px; font: inherit; color: inherit; background: #f5f8f6; border: 1px solid #aebfb9; border-radius: 9px; }
+.picker-row { display: grid; grid-template-columns: minmax(0, 1fr) 42px; gap: 8px; position: relative; }
+.picker-row input[type=date] { position: absolute; right: 0; bottom: 0; width: 1px; min-width: 0; max-width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.absence button { border: 1px solid #aebfb9; background: #fff; color: inherit; border-radius: 9px; padding: 8px 11px; font: inherit; cursor: pointer; }
+.absence button:hover { background: #e0f1e9; }
+.absence :focus-visible { outline: 2px solid #208470; outline-offset: -2px; }
+.picker-row input[type=text], .absence .picker-row button { min-height: 42px; }
+.absence .picker-row button { display: grid; place-items: center; padding: 0; color: #245c53; }
+.absence .picker-row button[hidden] { display: none; }
+.calendar-icon { position: relative; display: block; width: 16px; height: 15px; border: 1.5px solid currentColor; border-radius: 3px; }
+.calendar-icon::before { content: ""; position: absolute; inset: 3px 0 auto; border-top: 1.5px solid currentColor; }
+.calendar-icon::after { content: ""; position: absolute; top: -3px; left: 3px; right: 3px; height: 4px; border-inline: 1.5px solid currentColor; }
+.absence p { font-size: .9rem; color: #475f58; line-height: 1.45; }
+.absence output { display: block; line-height: 1.45; font-size: .95rem; margin-block: 14px; }
+.absence output:empty { display: none; }
+.absence input[aria-invalid=true] { border-color: #9e3327; }
+#add-range { margin-top: 16px; border: 0; background: #18564a; color: #fff; padding: 9px 12px; font-size: .85rem; font-weight: 650; }
+#add-range:hover { background: #104238; }
+#add-range span { margin-right: 3px; }
+#clear-dates, .absence .remove-range { border: 0; background: transparent; padding: 6px 0; color: #475f58; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
+#clear-dates { margin: 12px 0 0 8px; }
+#clear-dates:hover, .absence .remove-range:hover { color: #172f30; }
+.absence .picker-row button { background: #e0f1e9; border-color: transparent; }
+.absence .picker-row button:hover { background: #cbe8db; }
+.absence-range + .absence-range { margin-top: 16px; padding-top: 12px; border-top: 1px solid #d5e0dc; }
+.remove-range { margin-top: 10px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .dashboard { display: contents; } .controls { grid-row: 1; } .absence { position: static; grid-row: 2; } .results { grid-row: 3; margin-top: 0; } details { margin-top: 0; } }
+@media (max-width: 660px) { .controls, .results { grid-template-columns: 1fr; } header { padding-top: 34px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Рабочий календарь 2027</h1><p>Выберите период и продолжительность рабочей недели.</p></div></header>
+<main class="wrap layout">
+<div class="dashboard">
+  <div class="controls">
+    <label>Период<select id="period"></select></label>
+    <label>Рабочая неделя<select id="week"></select></label>
+  </div>
+  <div class="results" aria-live="polite">
+    <section><h2>Норма рабочего времени</h2><dl id="hours"></dl></section>
+    <section><h2>Календарные показатели</h2><dl id="days"></dl></section>
+  </div>
+  <details><summary>Праздники по исходной таблице</summary><ul id="holidays"></ul></details>
+  <noscript>Для выбора периода включите JavaScript в браузере.</noscript>
+</div>
+  <section class="absence" aria-labelledby="absence-title">
+    <h2 id="absence-title">Калькулятор отсутствия</h2>
+    <div id="absence-ranges"><div class="absence-range">
+    <label for="absence-start">Отсутствовал с</label>
+    <div class="picker-row">
+      <input id="absence-start" type="text" placeholder="ДД.ММ.ГГГГ" autocomplete="off">
+      <button id="pick-start" type="button" aria-label="Выбрать дату начала"><span class="calendar-icon" aria-hidden="true"></span></button>
+      <input id="calendar-start" type="date" min="2026-01-01" value="2027-01-01" tabindex="-1" aria-label="Календарь даты начала">
+    </div>
+    <label for="absence-end">По</label>
+    <div class="picker-row">
+      <input id="absence-end" type="text" placeholder="ДД.ММ.ГГГГ" autocomplete="off">
+      <button id="pick-end" type="button" aria-label="Выбрать дату окончания"><span class="calendar-icon" aria-hidden="true"></span></button>
+      <input id="calendar-end" type="date" min="2026-01-01" value="2027-01-01" tabindex="-1" aria-label="Календарь даты окончания">
+    </div>
+    </div></div>
+    <button id="add-range" type="button"><span aria-hidden="true">+</span> Добавить отсутствие</button>
+    <output id="absence-status" aria-live="polite"></output>
+    <button id="clear-dates" type="button" hidden>Очистить даты</button>
+  </section>
+</main>
+<script id="data" type="application/json">[{"number":1,"values":{"A":"1, 2, 3, 4, 5, 6 и 8 января – Новогодние каникулы; 7 января – Рождество Христово; 23 февраля – День защитника Отечества; 8 марта – Международный женский день; 1 мая – Праздник Весны и Труда; оскресенье, 2 мая – Светлое Христово Воскресение (Пасха)9 мая – День Победы; 12 мая - День Луганской Народной Республики; 12 июня – День России; 20 июня – День Святой Троицы (Троица); 30 сентября – День воссоединения Луганской Народной Республики с Россией; 4 ноября – День народного единства."}},{"number":3,"values":{"AD":"*"}},{"number":5,"values":{"A":"Месяц","B":"Кол-во календ дней","C":"Кол-во празд дней","D":"Итого выходных дней","E":"Итого нерабочих дней   (празд+выходн)","F":"Итого рабоч.     дней","G":"Кол-во предпраз дней          (на 1 час)","H":"НОРМА РАБОЧЕГО ВРЕМЕНИ"}},{"number":6,"values":{"H":"40 часовая рабочая неделя (3-ий режим)","O":"39 часовая рабочая неделя ","V":"38,5 часовая рабочая неделя ","Z":"38 часовая рабочая неделя        (2-й режим)","AD":"36 часовая рабочая неделя  (5-й режим)","AK":"35 часовая рабочая неделя  (7-й режим)","AR":"33 часовая рабочая неделя       (6-й режим)","AY":"30 часовая рабочая неделя  (4-й режим)","BF":"25 часовая рабочая неделя  ","BJ":"24 часовая рабочая неделя  ","BN":"20 часовая рабочая неделя  ","BR":"18 часовая рабочая неделя  (8 режим)"}},{"number":8,"values":{"H":"час/мин","I":"@","J":"час/мес","K":"0,75 ставки","L":"0,5 ставки","M":"0,25 ставки","N":"мин/день","O":"час/мин","P":"@","Q":"час/мес","R":"0,75 ставки","S":"0,5 ставки","T":"0,25 ставки","U":"мин/     день","V":"час/мин","W":"@","X":"час/мес.","Y":"мин/день","Z":"час/мин","AA":"@","AB":"час/мес","AC":"мин/   день","AD":"час/мин","AE":"@","AF":"час/мес","AG":"0,75 ставки","AH":"0,5 ставки","AI":"0,25 ставки","AJ":"мин/день","AK":"час/мин","AL":"@","AM":"час/мес","AN":"0,75 ставки","AO":"0,5 ставки","AP":"0,25 ставки","AQ":"мин/день","AR":"час/мин","AS":"@","AT":"час/мес","AU":"0,75 ставки","AV":"0,5 ставки","AW":"0,25 ставки","AX":"мин/день","AY":"час/мин","AZ":"@","BA":"час/мес","BB":"0,75 ставки","BC":"0,5 ставки","BD":"0,25 ставки","BE":"мин/день","BF":"час/мин","BG":"@","BH":"час/мес","BI":"мин/день","BJ":"час/мин","BK":"@","BL":"час/мес","BM":"мин/день","BN":"час/мин","BO":"@","BP":"час/мес","BQ":"мин/день","BR":"час/мин","BS":"@","BT":"час/мес","BU":"мин/день"}},{"number":9,"values":{"A":"январь","B":"31","C":"8","D":"8","E":"16","F":"15","G":"0","H":"8","I":"8 00","J":"120","K":"90","L":"60","M":"30","N":"480","O":"7.8","P":"7 48","Q":"117","R":"87.75","S":"58.5","T":"29.25","U":"468","V":"7.7","W":"7 42","X":"115.5","Y":"462","Z":"7.6","AA":"7 36","AB":"114","AC":"456","AD":"7.2","AE":"7 12","AF":"108","AG":"81","AH":"54","AI":"27","AJ":"432","AK":"7","AL":"7 00","AM":"105","AN":"78.75","AO":"52.5","AP":"26.25","AQ":"420","AR":"6.6","AS":"6 36","AT":"99","AU":"74.25","AV":"49.5","AW":"24.75","AX":"396","AY":"6","AZ":"6 00","BA":"90","BB":"67.5","BC":"45","BD":"22.5","BE":"360","BF":"5","BG":"5 00","BH":"75","BI":"300","BJ":"4.8","BK":"4 48","BL":"72","BM":"288","BN":"4","BO":"4 00","BP":"60","BQ":"240","BR":"3.6","BS":"3 36","BT":"54","BU":"216"}},{"number":10,"values":{"A":"февраль","B":"28","C":"1","D":"8","E":"9","F":"19","G":"1","H":"8","I":"8 00","J":"151","K":"113","L":"75","M":"37","N":"480","O":"7.8","P":"7 48","Q":"147.19999999999999","R":"110.14999999999999","S":"73.099999999999994","T":"36.049999999999997","U":"468","V":"7.7","W":"7 42","X":"145.30000000000001","Y":"462","Z":"7.6","AA":"7 36","AB":"143.4","AC":"456","AD":"7.2","AE":"7 12","AF":"135.80000000000001","AG":"101.60000000000001","AH":"67.400000000000006","AI":"33.200000000000003","AJ":"432","AK":"7","AL":"7 00","AM":"132","AN":"98.75","AO":"65.5","AP":"32.25","AQ":"420","AR":"6.6","AS":"6 36","AT":"124.39999999999999","AU":"93.05","AV":"61.699999999999996","AW":"30.349999999999998","AX":"396","AY":"6","AZ":"6 00","BA":"113","BB":"84.5","BC":"56","BD":"27.5","BE":"360","BF":"5","BG":"5 00","BH":"94","BI":"300","BJ":"4.8","BK":"4 48","BL":"90.2","BM":"288","BN":"4","BO":"4 00","BP":"75","BQ":"240","BR":"3.6","BS":"3 36","BT":"67.400000000000006","BU":"216"}},{"number":11,"values":{"A":"март","B":"31","C":"1","D":"8","E":"9","F":"22","G":"0","H":"8","I":"8 00","J":"176","K":"132","L":"88","M":"44","N":"480","O":"7.8","P":"7 48","Q":"171.6","R":"128.69999999999999","S":"85.8","T":"42.9","U":"468","V":"7.7","W":"7 42","X":"169.4","Y":"462","Z":"7.6","AA":"7 36","AB":"167.2","AC":"456","AD":"7.2","AE":"7 12","AF":"158.4","AG":"118.80000000000001","AH":"79.2","AI":"39.6","AJ":"432","AK":"7","AL":"7 00","AM":"154","AN":"115.5","AO":"77","AP":"38.5","AQ":"420","AR":"6.6","AS":"6 36","AT":"145.19999999999999","AU":"108.89999999999999","AV":"72.599999999999994","AW":"36.299999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"132","BB":"99","BC":"66","BD":"33","BE":"360","BF":"5","BG":"5 00","BH":"110","BI":"300","BJ":"4.8","BK":"4 48","BL":"105.6","BM":"288","BN":"4","BO":"4 00","BP":"88","BQ":"240","BR":"3.6","BS":"3 36","BT":"79.2","BU":"216"}},{"number":12,"values":{"A":"апрель","B":"30","C":"0","D":"8","E":"8","F":"22","G":"1","H":"8","I":"8 00","J":"175","K":"131","L":"87","M":"43","N":"480","O":"7.8","P":"7 48","Q":"170.6","R":"127.69999999999999","S":"84.8","T":"41.9","U":"468","V":"7.7","W":"7 42","X":"168.4","Y":"462","Z":"7.6","AA":"7 36","AB":"166.2","AC":"456","AD":"7.2","AE":"7 12","AF":"157.4","AG":"117.80000000000001","AH":"78.2","AI":"38.6","AJ":"432","AK":"7","AL":"7 00","AM":"153","AN":"114.5","AO":"76","AP":"37.5","AQ":"420","AR":"6.6","AS":"6 36","AT":"144.19999999999999","AU":"107.89999999999999","AV":"71.599999999999994","AW":"35.299999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"131","BB":"98","BC":"65","BD":"32","BE":"360","BF":"5","BG":"5 00","BH":"109","BI":"300","BJ":"4.8","BK":"4 48","BL":"104.6","BM":"288","BN":"4","BO":"4 00","BP":"87","BQ":"240","BR":"3.6","BS":"3 36","BT":"78.2","BU":"216"}},{"number":13,"values":{"A":"май","B":"31","C":"4","D":"10","E":"14","F":"17","G":"1","H":"8","I":"8 00","J":"135","K":"101","L":"67","M":"33","N":"480","O":"7.8","P":"7 48","Q":"131.6","R":"98.449999999999989","S":"65.3","T":"32.15","U":"468","V":"7.7","W":"7 42","X":"129.9","Y":"462","Z":"7.6","AA":"7 36","AB":"128.19999999999999","AC":"456","AD":"7.2","AE":"7 12","AF":"121.4","AG":"90.800000000000011","AH":"60.2","AI":"29.6","AJ":"432","AK":"7","AL":"7 00","AM":"118","AN":"88.25","AO":"58.5","AP":"28.75","AQ":"420","AR":"6.6","AS":"6 36","AT":"111.19999999999999","AU":"83.149999999999991","AV":"55.099999999999994","AW":"27.049999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"101","BB":"75.5","BC":"50","BD":"24.5","BE":"360","BF":"5","BG":"5 00","BH":"84","BI":"300","BJ":"4.8","BK":"4 48","BL":"80.599999999999994","BM":"288","BN":"4","BO":"4 00","BP":"67","BQ":"240","BR":"3.6","BS":"3 36","BT":"60.2","BU":"216"}},{"number":14,"values":{"A":"июнь","B":"30","C":"2","D":"8","E":"10","F":"20","G":"1","H":"8","I":"8 00","J":"159","K":"119","L":"79","M":"39","N":"480","O":"7.8","P":"7 48","Q":"155","R":"116","S":"77","T":"38","U":"468","V":"7.7","W":"7 42","X":"153","Y":"462","Z":"7.6","AA":"7 36","AB":"151","AC":"456","AD":"7.2","AE":"7 12","AF":"143","AG":"107","AH":"71","AI":"35","AJ":"432","AK":"7","AL":"7 00","AM":"139","AN":"104","AO":"69","AP":"34","AQ":"420","AR":"6.6","AS":"6 36","AT":"131","AU":"98","AV":"65","AW":"32","AX":"396","AY":"6","AZ":"6 00","BA":"119","BB":"89","BC":"59","BD":"29","BE":"360","BF":"5","BG":"5 00","BH":"99","BI":"300","BJ":"4.8","BK":"4 48","BL":"95","BM":"288","BN":"4","BO":"4 00","BP":"79","BQ":"240","BR":"3.6","BS":"3 36","BT":"71","BU":"216"}},{"number":15,"values":{"A":"июль","B":"31","C":"0","D":"9","E":"9","F":"22","G":"0","H":"8","I":"8 00","J":"176","K":"132","L":"88","M":"44","N":"480","O":"7.8","P":"7 48","Q":"171.6","R":"128.69999999999999","S":"85.8","T":"42.9","U":"468","V":"7.7","W":"7 42","X":"169.4","Y":"462","Z":"7.6","AA":"7 36","AB":"167.2","AC":"456","AD":"7.2","AE":"7 12","AF":"158.4","AG":"118.80000000000001","AH":"79.2","AI":"39.6","AJ":"432","AK":"7","AL":"7 00","AM":"154","AN":"115.5","AO":"77","AP":"38.5","AQ":"420","AR":"6.6","AS":"6 36","AT":"145.19999999999999","AU":"108.89999999999999","AV":"72.599999999999994","AW":"36.299999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"132","BB":"99","BC":"66","BD":"33","BE":"360","BF":"5","BG":"5 00","BH":"110","BI":"300","BJ":"4.8","BK":"4 48","BL":"105.6","BM":"288","BN":"4","BO":"4 00","BP":"88","BQ":"240","BR":"3.6","BS":"3 36","BT":"79.2","BU":"216"}},{"number":16,"values":{"A":"август","B":"31","C":"0","D":"9","E":"9","F":"22","G":"0","H":"8","I":"8 00","J":"176","K":"132","L":"88","M":"44","N":"480","O":"7.8","P":"7 48","Q":"171.6","R":"128.69999999999999","S":"85.8","T":"42.9","U":"468","V":"7.7","W":"7 42","X":"169.4","Y":"462","Z":"7.6","AA":"7 36","AB":"167.2","AC":"456","AD":"7.2","AE":"7 12","AF":"158.4","AG":"118.80000000000001","AH":"79.2","AI":"39.6","AJ":"432","AK":"7","AL":"7 00","AM":"154","AN":"115.5","AO":"77","AP":"38.5","AQ":"420","AR":"6.6","AS":"6 36","AT":"145.19999999999999","AU":"108.89999999999999","AV":"72.599999999999994","AW":"36.299999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"132","BB":"99","BC":"66","BD":"33","BE":"360","BF":"5","BG":"5 00","BH":"110","BI":"300","BJ":"4.8","BK":"4 48","BL":"105.6","BM":"288","BN":"4","BO":"4 00","BP":"88","BQ":"240","BR":"3.6","BS":"3 36","BT":"79.2","BU":"216"}},{"number":17,"values":{"A":"сентябрь","B":"30","C":"1","D":"8","E":"9","F":"21","G":"1","H":"8","I":"8 00","J":"167","K":"125","L":"83","M":"41","N":"480","O":"7.8","P":"7 48","Q":"162.79999999999998","R":"121.85","S":"80.899999999999991","T":"39.949999999999996","U":"468","V":"7.7","W":"7 42","X":"160.70000000000002","Y":"462","Z":"7.6","AA":"7 36","AB":"158.6","AC":"456","AD":"7.2","AE":"7 12","AF":"150.20000000000002","AG":"112.4","AH":"74.600000000000009","AI":"36.800000000000004","AJ":"432","AK":"7","AL":"7 00","AM":"146","AN":"109.25","AO":"72.5","AP":"35.75","AQ":"420","AR":"6.6","AS":"6 36","AT":"137.6","AU":"102.94999999999999","AV":"68.3","AW":"33.65","AX":"396","AY":"6","AZ":"6 00","BA":"125","BB":"93.5","BC":"62","BD":"30.5","BE":"360","BF":"5","BG":"5 00","BH":"104","BI":"300","BJ":"4.8","BK":"4 48","BL":"99.8","BM":"288","BN":"4","BO":"4 00","BP":"83","BQ":"240","BR":"3.6","BS":"3 36","BT":"74.600000000000009","BU":"216"}},{"number":18,"values":{"A":"октябрь","B":"31","C":"0","D":"10","E":"10","F":"21","G":"0","H":"8","I":"8 00","J":"168","K":"126","L":"84","M":"42","N":"480","O":"7.8","P":"7 48","Q":"163.79999999999998","R":"122.85","S":"81.899999999999991","T":"40.949999999999996","U":"468","V":"7.7","W":"7 42","X":"161.70000000000002","Y":"462","Z":"7.6","AA":"7 36","AB":"159.6","AC":"456","AD":"7.2","AE":"7 12","AF":"151.20000000000002","AG":"113.4","AH":"75.600000000000009","AI":"37.800000000000004","AJ":"432","AK":"7","AL":"7 00","AM":"147","AN":"110.25","AO":"73.5","AP":"36.75","AQ":"420","AR":"6.6","AS":"6 36","AT":"138.6","AU":"103.94999999999999","AV":"69.3","AW":"34.65","AX":"396","AY":"6","AZ":"6 00","BA":"126","BB":"94.5","BC":"63","BD":"31.5","BE":"360","BF":"5","BG":"5 00","BH":"105","BI":"300","BJ":"4.8","BK":"4 48","BL":"100.8","BM":"288","BN":"4","BO":"4 00","BP":"84","BQ":"240","BR":"3.6","BS":"3 36","BT":"75.600000000000009","BU":"216"}},{"number":19,"values":{"A":"ноябрь","B":"30","C":"1","D":"9","E":"10","F":"20","G":"1","H":"8","I":"8 00","J":"159","K":"119","L":"79","M":"39","N":"480","O":"7.8","P":"7 48","Q":"155","R":"116","S":"77","T":"38","U":"468","V":"7.7","W":"7 42","X":"153","Y":"462","Z":"7.6","AA":"7 36","AB":"151","AC":"456","AD":"7.2","AE":"7 12","AF":"143","AG":"107","AH":"71","AI":"35","AJ":"432","AK":"7","AL":"7 00","AM":"139","AN":"104","AO":"69","AP":"34","AQ":"420","AR":"6.6","AS":"6 36","AT":"131","AU":"98","AV":"65","AW":"32","AX":"396","AY":"6","AZ":"6 00","BA":"119","BB":"89","BC":"59","BD":"29","BE":"360","BF":"5","BG":"5 00","BH":"99","BI":"300","BJ":"4.8","BK":"4 48","BL":"95","BM":"288","BN":"4","BO":"4 00","BP":"79","BQ":"240","BR":"3.6","BS":"3 36","BT":"71","BU":"216"}},{"number":20,"values":{"A":"декабрь","B":"31","C":"0","D":"9","E":"9","F":"22","G":"0","H":"8","I":"8 00","J":"176","K":"132","L":"88","M":"44","N":"480","O":"7.8","P":"7 48","Q":"171.6","R":"128.69999999999999","S":"85.8","T":"42.9","U":"468","V":"7.7","W":"7 42","X":"169.4","Y":"462","Z":"7.6","AA":"7 36","AB":"167.2","AC":"456","AD":"7.2","AE":"7 12","AF":"158.4","AG":"118.80000000000001","AH":"79.2","AI":"39.6","AJ":"432","AK":"7","AL":"7 00","AM":"154","AN":"115.5","AO":"77","AP":"38.5","AQ":"420","AR":"6.6","AS":"6 36","AT":"145.19999999999999","AU":"108.89999999999999","AV":"72.599999999999994","AW":"36.299999999999997","AX":"396","AY":"6","AZ":"6 00","BA":"132","BB":"99","BC":"66","BD":"33","BE":"360","BF":"5","BG":"5 00","BH":"110","BI":"300","BJ":"4.8","BK":"4 48","BL":"105.6","BM":"288","BN":"4","BO":"4 00","BP":"88","BQ":"240","BR":"3.6","BS":"3 36","BT":"79.2","BU":"216"}},{"number":21,"values":{"A":"Итого за 2027","B":"365","C":"18","D":"104","E":"122","F":"243","G":"6","J":"1938","Q":"1889.3999999999996","X":"1865.1000000000004","AB":"1840.8","AF":"1743.6000000000001","AM":"1695","AT":"1597.8","BA":"1452","BH":"1209","BL":"1160.3999999999999","BP":"966","BT":"868.80000000000007"}}]</script>
+<script>
+const source = JSON.parse(document.getElementById('data').textContent);
+const header = source.find(row => row.number === 6).values;
+const columns = Object.keys(source.find(row => row.number === 8).values);
+const weeks = Object.entries(header).map(([column, heading], index, entries) => {
+  const end = entries[index + 1]?.[0];
+  const fields = columns.slice(columns.indexOf(column), end ? columns.indexOf(end) : columns.length);
+  const [, time, total, ...extras] = fields;
+  const minutes = extras.pop();
+  return { dailyHours: Number(heading.match(/^[\d,]+/)[0].replace(',', '.')) / 5, label: heading.replace(/\s+/g, ' ').replace(/^([\d,]+) часовая рабочая неделя/, '$1 ч/нед.').trim(),
+    time, total, minutes, rates: extras };
+});
+const rows = source.filter(row => row.number >= 9).map(row => row.values);
+const period = document.getElementById('period');
+const week = document.getElementById('week');
+const hours = document.getElementById('hours');
+const days = document.getElementById('days');
+const startInput = document.getElementById('absence-start');
+const endInput = document.getElementById('absence-end');
+const absenceStatus = document.getElementById('absence-status');
+const clearDates = document.getElementById('clear-dates');
+const rangeList = document.getElementById('absence-ranges');
+const ranges = [{ startInput, endInput }];
+let nextRange = 1;
+
+// Пятидневный календарь ЛНР на 2027 год, включая переносы.
+const holidaysOrTransfers = new Set([
+  '01-01', '01-04', '01-05', '01-06', '01-07', '01-08', '02-22', '02-23',
+  '03-08', '05-03', '05-04', '05-10', '05-12', '06-14', '06-21',
+  '09-30', '11-04', '11-05', '12-31'
+]);
+const shortenedDays = new Set(['02-20', '04-30', '05-11', '06-11', '09-29', '11-03']);
+const dayMs = 86400000;
+
+function parseDate(value) {
+  const match = /^(\d{2})(\d{2})(\d{4})$/.exec(value.replace(/[.\s]/g, ''));
+  if (!match) return null;
+  const [, day, month, year] = match;
+  const iso = year + '-' + month + '-' + day;
+  const date = new Date(iso + 'T00:00:00Z');
+  return year >= 2026 && Number.isFinite(+date) && date.toISOString().slice(0, 10) === iso ? date : null;
+}
+
+function absenceForPeriod(periodIndex, dailyHours) {
+  const intervals = [];
+  let problem = '';
+  let hasInput = false;
+  ranges.forEach((range, index) => {
+    const { startInput, endInput } = range;
+    const start = parseDate(startInput.value);
+    const end = parseDate(endInput.value);
+    const reversed = start && end && end < start;
+    const invalidStart = Boolean(startInput.value && !start);
+    const invalidEnd = Boolean(endInput.value && !end);
+    startInput.setAttribute('aria-invalid', String(invalidStart || Boolean(reversed)));
+    endInput.setAttribute('aria-invalid', String(invalidEnd || Boolean(reversed)));
+    if (!startInput.value && !endInput.value) return;
+    hasInput = true;
+    const prefix = ranges.length > 1 ? 'Период ' + (index + 1) + '. ' : '';
+    if (invalidStart || invalidEnd) {
+      problem ||= prefix + 'Укажите действительную дату в формате ДД.ММ.ГГГГ. Год — от 2026.';
+    } else if (!start || !end) {
+      problem ||= prefix + 'Укажите обе даты.';
+    } else if (reversed) {
+      problem ||= prefix + 'Дата окончания должна быть не раньше даты начала.';
+    } else {
+      intervals.push([+start, +end]);
+    }
+  });
+  clearDates.hidden = !hasInput && ranges.length === 1;
+  if (!hasInput || !intervals.length) return { message: problem };
+
+  const yearStart = Date.UTC(2027, 0, 1);
+  const yearEnd = Date.UTC(2027, 11, 31);
+  if (!intervals.some(([start, end]) => start <= yearEnd && end >= yearStart)) {
+    return { message: problem || 'В этих интервалах нет дат за 2027 год.' };
+  }
+  const wholeYear = periodIndex === rows.length - 1;
+  const periodStart = wholeYear ? yearStart : Date.UTC(2027, periodIndex, 1);
+  const periodEnd = wholeYear ? yearEnd : Date.UTC(2027, periodIndex + 1, 0);
+  const absentDates = new Set();
+  for (const [start, end] of intervals) {
+    for (let time = Math.max(start, periodStart); time <= Math.min(end, periodEnd); time += dayMs) {
+      absentDates.add(time);
+    }
+  }
+  if (!absentDates.size) return { message: problem || 'В выбранном месяце нет дат отсутствия.' };
+
+  let workdays = 0;
+  let shortened = 0;
+  for (const time of absentDates) {
+    const date = new Date(time);
+    const key = date.toISOString().slice(5, 10);
+    const weekday = date.getUTCDay();
+    const isWeekend = weekday === 0 || weekday === 6;
+    if (holidaysOrTransfers.has(key) || (isWeekend && key !== '02-20')) continue;
+    workdays++;
+    if (shortenedDays.has(key)) shortened++;
+  }
+  const deduction = dailyHours * workdays - shortened;
+  const message = 'Рабочих дней отсутствия: ' + workdays + '. Вычтено из нормы: ' + display(deduction, ' ч') + '.';
+  return { deduction, message: [message, problem].filter(Boolean).join(' ') };
+}
+
+const format = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+const dayLabels = [
+  ['F', 'Рабочие дни'], ['B', 'Календарные дни'], ['D', 'Выходные дни'],
+  ['C', 'Праздничные дни'], ['E', 'Всего нерабочих дней'], ['G', 'Предпраздничные дни (−1 час)']
+];
+const firstUpper = value => value[0].toUpperCase() + value.slice(1);
+
+rows.forEach((row, index) => period.add(new Option(firstUpper(row.A), index)));
+weeks.forEach((entry, index) => week.add(new Option(entry.label, index)));
+
+function metric(parent, label, value, featured = false) {
+  if (value == null || value === '') return;
+  const item = document.createElement('div');
+  item.className = featured ? 'metric feature' : 'metric';
+  const term = document.createElement('dt');
+  const definition = document.createElement('dd');
+  term.textContent = label;
+  definition.textContent = value;
+  item.append(term, definition);
+  parent.append(item);
+}
+
+function display(value, unit = '') {
+  return value == null || value === '' ? null : format.format(Number(value)) + unit;
+}
+
+function render() {
+  const row = rows[Number(period.value)];
+  const selected = weeks[Number(week.value)];
+  const totalLabel = row === rows.at(-1) ? 'Норма за год' : 'Норма за месяц';
+  hours.replaceChildren();
+  days.replaceChildren();
+  const absence = absenceForPeriod(Number(period.value), selected.dailyHours);
+  absenceStatus.textContent = absence.message;
+  const normal = Number(row[selected.total]);
+  if (absence.deduction === undefined) {
+    metric(hours, totalLabel, display(normal, ' ч'), true);
+  } else {
+    metric(hours, 'Норма с учётом отсутствия', display(Math.max(0, normal - absence.deduction), ' ч'), true);
+    metric(hours, totalLabel + ' по таблице', display(normal, ' ч'));
+    metric(hours, 'Часы отсутствия', display(absence.deduction, ' ч'));
+  }
+  const duration = row[selected.time]?.trim().match(/^(\d+)\s+(\d+)$/);
+  if (duration) metric(hours, 'Продолжительность рабочего дня', duration[1] + ' ч ' + duration[2] + ' мин');
+  if (duration) metric(hours, 'Норма рабочего дня в десятичных часах', display(selected.dailyHours, ' ч'));
+  metric(hours, 'Минут в рабочем дне', display(row[selected.minutes]));
+  selected.rates.forEach((column, index) => {
+    metric(hours, ['0,75 ставки', '0,5 ставки', '0,25 ставки'][index] + ' по таблице', display(row[column], ' ч'));
+  });
+  dayLabels.forEach(([column, label], index) => metric(days, label, display(row[column]), index === 0));
+}
+
+const holidays = document.getElementById('holidays');
+const holidayText = source.find(row => row.number === 1).values.A;
+holidayText.replace('оскресенье, 2 мая', '2 мая').replace(' (Пасха)9 мая', ' (Пасха); 9 мая')
+  .split(';').map(text => text.trim()).filter(Boolean).forEach(text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    holidays.append(item);
+  });
+function bindDate(input, picker, button) {
+  if (typeof picker.showPicker !== 'function') {
+    button.hidden = true;
+    picker.hidden = true;
+  }
+  button.addEventListener('click', () => {
+    const current = parseDate(input.value);
+    const periodIndex = Number(period.value);
+    const fallback = new Date(Date.UTC(2027, periodIndex < 12 ? periodIndex : 0, 1));
+    picker.value = (current || fallback).toISOString().slice(0, 10);
+    picker.showPicker();
+  });
+  picker.addEventListener('change', () => {
+    const [year, month, day] = picker.value.split('-');
+    input.value = day ? day + '.' + month + '.' + year : '';
+    render();
+  });
+  input.addEventListener('input', render);
+}
+
+for (const [suffix, input] of [['start', startInput], ['end', endInput]]) {
+  bindDate(input, document.getElementById('calendar-' + suffix), document.getElementById('pick-' + suffix));
+}
+
+document.getElementById('add-range').addEventListener('click', () => {
+  const block = document.createElement('div');
+  block.className = 'absence-range';
+  const id = nextRange++;
+  block.innerHTML = ['Отсутствовал с', 'По'].map((label, index) =>
+    '<label for="date-' + id + '-' + index + '">' + label + '</label>' +
+    '<div class="picker-row"><input id="date-' + id + '-' + index +
+    '" type="text" placeholder="ДД.ММ.ГГГГ" autocomplete="off">' +
+    '<button type="button" aria-label="Открыть календарь"><span class="calendar-icon" aria-hidden="true"></span></button>' +
+    '<input type="date" min="2026-01-01" value="2027-01-01" tabindex="-1" aria-label="Выбрать дату"></div>'
+  ).join('') + '<button type="button" class="remove-range" aria-label="Удалить это отсутствие">Удалить</button>';
+  const [start, end] = block.querySelectorAll('input[type=text]');
+  const [startPicker, endPicker] = block.querySelectorAll('input[type=date]');
+  const [startButton, endButton, remove] = block.querySelectorAll('button');
+  const range = { startInput: start, endInput: end, block };
+  ranges.push(range);
+  rangeList.append(block);
+  bindDate(start, startPicker, startButton);
+  bindDate(end, endPicker, endButton);
+  remove.addEventListener('click', () => {
+    ranges.splice(ranges.indexOf(range), 1);
+    block.remove();
+    render();
+    document.getElementById('add-range').focus();
+  });
+  render();
+  start.focus();
+});
+
+clearDates.addEventListener('click', () => {
+  ranges.splice(1).forEach(range => range.block.remove());
+  startInput.value = '';
+  endInput.value = '';
+  render();
+  startInput.focus();
+});
+period.addEventListener('change', render);
+week.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
